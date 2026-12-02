@@ -30,3 +30,8 @@ updates:
         patterns:
           - '@prisma/*'
           - 'prisma'
+    ignore:
+      # react-konva 19.3+ requires React 19.3, but Next 15's App Router bundles React 19.2 canary.
+      # Remove this (and the ~19.2 pin in client/package.json) when upgrading to a Next version that bundles React 19.3+.
+      - dependency-name: 'react-konva'
+        versions: ['>=19.3.0']
