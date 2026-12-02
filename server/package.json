@@ -22,7 +22,7 @@
     "watch:tsc": "tsc -w -p ."
   },
   "dependencies": {
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "@tsoa/runtime": "^6.6.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
