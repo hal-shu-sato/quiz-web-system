@@ -168,7 +168,7 @@ export default function Answers({
             fullWidth
             margin="normal"
             value={partialPoints}
-            inputProps={{ min: 1, max: maxPoints }}
+            slotProps={{ htmlInput: { min: 1, max: maxPoints } }}
             onChange={(e) => setPartialPoints(Number(e.target.value))}
           />
         </DialogContent>

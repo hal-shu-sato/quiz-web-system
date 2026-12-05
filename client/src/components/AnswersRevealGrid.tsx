@@ -66,7 +66,7 @@ export default function AnswersRevealGrid({
       }}
     >
       <Container sx={{ my: 2 }}>
-        <Grid container spacing={2} justifyContent="center">
+        <Grid container spacing={2} sx={{ justifyContent: 'center' }}>
           {answers.map((answer) => {
             const imageUrl =
               'answer_image_url' in answer && answer.answer_image_url
