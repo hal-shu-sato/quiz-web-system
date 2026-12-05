@@ -26,6 +26,9 @@ updates:
       prettier:
         patterns:
           - 'prettier*'
+      mui:
+        patterns:
+          - '@mui/*'
       prisma:
         patterns:
           - '@prisma/*'
