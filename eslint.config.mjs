@@ -24,7 +24,12 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ['*.mjs', 'client/*.mjs', 'server/*.mjs'],
+          allowDefaultProject: [
+            '*.mjs',
+            'client/*.mjs',
+            'server/*.mjs',
+            'server/prisma.config.ts',
+          ],
         },
         tsconfigRootDir: import.meta.dirname,
       },
