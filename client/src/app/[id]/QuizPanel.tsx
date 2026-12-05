@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import { Alert, Container, Grid, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
@@ -19,13 +19,11 @@ import type {
 } from '../../../../server/src/sockets/events';
 import type { SessionStates } from '../admin/[id]/_components/StateChangeButtons';
 
-function getParticipantId() {
-  if (typeof window === 'undefined') {
-    return undefined;
-  }
-
-  return localStorage.getItem('participantId') ?? undefined;
-}
+// participantId is stored by the join or login page before navigating here, so it never changes while mounted.
+const subscribeNever = () => () => {};
+const getParticipantId = () =>
+  localStorage.getItem('participantId') ?? undefined;
+const getServerParticipantId = () => undefined;
 
 export default function QuizPanel({ id }: { id: string }) {
   const [sessionState, setSessionState] = useState<SessionStates>('wait');
@@ -37,7 +35,11 @@ export default function QuizPanel({ id }: { id: string }) {
   });
   const [answers, setAnswers] = useState<AnswerWithJudge[]>([]);
   const [participants, setParticipants] = useState<Participant[]>([]);
-  const [participantId, setParticipantId] = useState<string | undefined>();
+  const participantId = useSyncExternalStore(
+    subscribeNever,
+    getParticipantId,
+    getServerParticipantId,
+  );
 
   const router = useRouter();
 
@@ -50,10 +52,6 @@ export default function QuizPanel({ id }: { id: string }) {
       },
     },
   );
-
-  useEffect(() => {
-    setParticipantId(getParticipantId());
-  }, []);
 
   useEffect(() => {
     function onUpdateState(newState: SessionStates) {
