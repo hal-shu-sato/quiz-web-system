@@ -11,8 +11,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:prisma@localhost:5432/postgres?schema=public
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/setup@v2
+      - uses: actions/checkout@v4.4.0
+      - uses: pnpm/setup@v2.1.0
         with:
           cache: true
           runtime: node@22
