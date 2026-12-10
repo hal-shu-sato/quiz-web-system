@@ -19,7 +19,7 @@
     "@mui/material-nextjs": "^9.6.0",
     "@tanstack/react-query": "^5.108.6",
     "konva": "^10.13.0",
-    "next": "^16.5.0",
+    "next": "^16.5.1",
     "openapi-fetch": "^0.17.0",
     "openapi-react-query": "^0.5.4",
     "react": "^19.3.1",
@@ -30,7 +30,7 @@
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint-config-next": "^16.5.0",
+    "eslint-config-next": "^16.5.1",
     "openapi-typescript": "^7.13.0",
     "typescript": "^5.9.3"
   }
