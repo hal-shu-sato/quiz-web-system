@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v4.4.0'
+        - 'hal-shu-sato/actions@main'
         - 'pnpm/setup@v2.1.0'
     '.github/workflows/dependabot-auto-merge.yml': []
 dependencies:
@@ -13,6 +14,11 @@ dependencies:
         commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
         owner_id: 44036562
         repo_id: 197814629
+    'hal-shu-sato/actions@main':
+        ref: 'main'
+        commit: 'sha1-287774b92d8256b44ce62e97d92c9cd02555baba'
+        owner_id: 28973861
+        repo_id: 721982976
     'pnpm/setup@v2.1.0':
         ref: 'v2.1.0'
         commit: 'sha1-703c52620218391530e48b9e8870d5c0082e1b9b'
