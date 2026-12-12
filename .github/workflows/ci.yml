@@ -8,6 +8,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: prisma
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 2s --health-timeout 2s --health-retries 30
     env:
       DATABASE_URL: postgresql://postgres:prisma@localhost:5432/postgres?schema=public
     steps:
@@ -22,3 +31,11 @@ jobs:
         with:
           working-directory: client
           paths: /smoke /admin/smoke /admin/smoke/screen
+      - name: Smoke server against Postgres
+        working-directory: server
+        run: |
+          # Not migrate deploy: 20250625120000_add_screen_state_and_question_type sorts before init, so it fails on an empty database
+          pnpm exec prisma db push
+          pnpm start &
+          timeout 30 sh -c 'until curl -so /dev/null localhost:4000; do sleep 1; done'
+          pnpm smoke
