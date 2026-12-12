@@ -31,6 +31,7 @@ export default tseslint.config(
             'server/*.mjs',
             'server/prisma.config.ts',
           ],
+          defaultProject: 'server/tsconfig.json',
         },
         tsconfigRootDir: import.meta.dirname,
       },
