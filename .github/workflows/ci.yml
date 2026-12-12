@@ -18,3 +18,7 @@ jobs:
           runtime: node@22
       - run: pnpm lint
       - run: pnpm build
+      - uses: hal-shu-sato/actions/next-smoke@main
+        with:
+          working-directory: client
+          paths: /smoke /admin/smoke /admin/smoke/screen
