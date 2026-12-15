@@ -9,6 +9,7 @@ import {
   ValidateError,
 } from 'tsoa';
 
+import type { Participant, Session } from '../../../generated/prisma';
 import config from '../../config';
 import {
   NotFoundError,
@@ -18,8 +19,6 @@ import {
 import { generateReconnectionCode } from '../../lib/reconnectionCode';
 import { ParticipantService } from '../../services/participant';
 import { SessionService } from '../../services/session';
-
-import type { Participant, Session } from '../../../generated/prisma';
 
 type JoinParams = Pick<Session, 'code'> &
   Partial<Pick<Participant, 'name' | 'reconnectionCode'>>;

@@ -1,3 +1,4 @@
+import type { Request as ExRequest } from 'express';
 import {
   Body,
   Controller,
@@ -12,6 +13,7 @@ import {
   Security,
 } from 'tsoa';
 
+import type { Participant } from '../../../generated/prisma';
 import {
   ForbiddenError,
   UnauthorizedError,
@@ -24,9 +26,6 @@ import {
   type ParticipantCreationParams,
   type ParticipantUpdateParams,
 } from '../../services/participant';
-
-import type { Participant } from '../../../generated/prisma';
-import type { Request as ExRequest } from 'express';
 
 @Route('participants')
 export class ParticipantsController extends Controller {

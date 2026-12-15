@@ -1,9 +1,8 @@
 import React from 'react';
 
-import { Layer, Line, Rect, Stage } from 'react-konva';
-
 import type Konva from 'konva';
 import type { KonvaEventObject, Node, NodeConfig } from 'konva/lib/Node';
+import { Layer, Line, Rect, Stage } from 'react-konva';
 
 export type DrawingCanvasHandle = {
   exportImage: () => string;

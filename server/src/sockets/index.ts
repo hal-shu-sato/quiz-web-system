@@ -1,20 +1,20 @@
+import type { Server as HttpServer } from 'http';
+
+import type { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
-import { type Namespace, Server } from 'socket.io';
+import { Server, type Namespace } from 'socket.io';
 
 import { corsOptions } from '../lib/cors';
 import { SocketDataService } from '../services/socketData';
 
 import { broadcastAdminSnapshot } from './broadcast';
-import { registerAdminHandlers, registerMainHandlers } from './handlers';
-
 import type {
   AdminClientToServerEvents,
   AdminServerToClientEvents,
   ClientToServerEvents,
   ServerToClientEvents,
 } from './events';
-import type { NextFunction, Response, Request } from 'express';
-import type { Server as HttpServer } from 'http';
+import { registerAdminHandlers, registerMainHandlers } from './handlers';
 
 export function initializeSocket(httpServer: HttpServer) {
   const io = new Server<ClientToServerEvents, ServerToClientEvents>(

@@ -1,11 +1,10 @@
 import prisma from '../lib/prisma';
+import type { AnswerWithJudge, Participant, Question } from '../sockets/events';
 import {
   mapPrismaJudgmentToSocket,
   mapPrismaQuestionTypeToSocket,
   mapPrismaStateToSocketState,
 } from '../util/enum';
-
-import type { AnswerWithJudge, Participant, Question } from '../sockets/events';
 
 const DEFAULT_QUESTION: Question = {
   id: '',

@@ -1,3 +1,4 @@
+import type { Request as ExRequest } from 'express';
 import jwt from 'jsonwebtoken';
 import {
   Body,
@@ -13,6 +14,7 @@ import {
   Security,
 } from 'tsoa';
 
+import type { Session } from '../../../generated/prisma';
 import config from '../../config';
 import {
   UnauthorizedError,
@@ -24,9 +26,6 @@ import {
   type SessionCreationParams,
   type SessionUpdateParams,
 } from '../../services/session';
-
-import type { Session } from '../../../generated/prisma';
-import type { Request as ExRequest } from 'express';
 
 @Route('sessions')
 export class SessionsController extends Controller {

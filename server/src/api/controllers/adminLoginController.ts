@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { Body, Controller, Post, Response, Route, ValidateError } from 'tsoa';
 
+import type { Session } from '../../../generated/prisma';
 import config from '../../config';
 import {
   NotFoundError,
@@ -8,8 +9,6 @@ import {
   type ValidateErrorJSON,
 } from '../../lib/errors';
 import { SessionService } from '../../services/session';
-
-import type { Session } from '../../../generated/prisma';
 
 type AdminLoginParams = Pick<Session, 'code'>;
 

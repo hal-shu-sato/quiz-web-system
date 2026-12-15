@@ -7,16 +7,22 @@ import {
   Button,
   Container,
   Grid,
-  type GridSize,
   Stack,
   Toolbar,
   Typography,
+  type GridSize,
 } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import adminSocket from '@/sockets/adminSocket';
 import type ResponsiveStyleValue from '@/types/ResponsiveStyleValue';
+
+import type {
+  AnswerWithJudge,
+  Participant,
+  Question,
+} from '../../../../../server/src/sockets/events';
 
 import {
   AnswerOrderList,
@@ -26,14 +32,8 @@ import {
   ScreenChangeButtons,
   StateChangeButtons,
 } from './_components';
-
 import type { ScreenStates } from './_components/ScreenChangeButtons';
 import type { SessionStates } from './_components/StateChangeButtons';
-import type {
-  AnswerWithJudge,
-  Participant,
-  Question,
-} from '../../../../../server/src/sockets/events';
 
 const leftPanelSize: ResponsiveStyleValue<GridSize> = { xs: 12, md: 8 };
 const rightPanelSize: ResponsiveStyleValue<GridSize> = { xs: 12, md: 4 };
