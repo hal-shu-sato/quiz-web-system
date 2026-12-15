@@ -9,6 +9,7 @@ import {
   type FieldErrors,
 } from 'tsoa';
 
+import type { Participant, Session } from '../../../generated/prisma';
 import config from '../../config';
 import {
   NotFoundError,
@@ -17,8 +18,6 @@ import {
 } from '../../lib/errors';
 import { ParticipantService } from '../../services/participant';
 import { SessionService } from '../../services/session';
-
-import type { Participant, Session } from '../../../generated/prisma';
 
 type LoginParams = Pick<Session, 'code'> &
   Pick<Participant, 'reconnectionCode'>;

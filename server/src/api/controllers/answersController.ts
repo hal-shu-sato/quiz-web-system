@@ -1,3 +1,4 @@
+import type { Request as ExRequest } from 'express';
 import {
   Body,
   Controller,
@@ -13,6 +14,7 @@ import {
   Security,
 } from 'tsoa';
 
+import type { Answer } from '../../../generated/prisma';
 import {
   ForbiddenError,
   NotFoundError,
@@ -24,12 +26,9 @@ import {
 } from '../../lib/errors';
 import {
   AnswerService,
-  type AnswerUpdateParams,
   type AnswerCreationParams,
+  type AnswerUpdateParams,
 } from '../../services/answer';
-
-import type { Answer } from '../../../generated/prisma';
-import type { Request as ExRequest } from 'express';
 
 @Route('answers')
 export class AnswersController extends Controller {

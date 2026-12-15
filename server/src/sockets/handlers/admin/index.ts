@@ -1,3 +1,6 @@
+import type { Request } from 'express';
+import type { Namespace, Server, Socket } from 'socket.io';
+
 import { deleteImageFile } from '../../../lib/image';
 import { AnswerService } from '../../../services/answer';
 import { ParticipantService } from '../../../services/participant';
@@ -17,15 +20,12 @@ import {
   broadcastScreenState,
   broadcastSessionState,
 } from '../../broadcast';
-
 import type {
   AdminClientToServerEvents,
   AdminServerToClientEvents,
   ClientToServerEvents,
   ServerToClientEvents,
 } from '../../events';
-import type { Request } from 'express';
-import type { Namespace, Server, Socket } from 'socket.io';
 
 function createQuestionPayload(question: {
   title: string;

@@ -1,3 +1,4 @@
+import type { Request as ExRequest } from 'express';
 import {
   Body,
   Controller,
@@ -12,6 +13,7 @@ import {
   Security,
 } from 'tsoa';
 
+import type { Question } from '../../../generated/prisma';
 import {
   UnauthorizedError,
   type UnauthorizedErrorJSON,
@@ -22,9 +24,6 @@ import {
   type QuestionCreationParams,
   type QuestionUpdateParams,
 } from '../../services/question';
-
-import type { Question } from '../../../generated/prisma';
-import type { Request as ExRequest } from 'express';
 
 @Route('questions')
 export class QuestionsController extends Controller {

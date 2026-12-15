@@ -1,10 +1,9 @@
+import type { Request } from 'express';
 import * as jwt from 'jsonwebtoken';
 
 import config from '../config';
 
 import { UnauthorizedError } from './errors';
-
-import type { Request } from 'express';
 
 type JwtPayload = {
   data: Express.User;

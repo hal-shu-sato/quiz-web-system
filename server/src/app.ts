@@ -1,7 +1,13 @@
 import cors from 'cors';
 import express from 'express';
+import type {
+  Request as ExRequest,
+  Response as ExResponse,
+  NextFunction,
+} from 'express';
 import passport from 'passport';
 import { ExtractJwt, Strategy as JwtStrategy } from 'passport-jwt';
+import type { StrategyOptionsWithoutRequest } from 'passport-jwt';
 import swaggerUi from 'swagger-ui-express';
 import { ValidateError } from 'tsoa';
 
@@ -9,13 +15,6 @@ import { RegisterRoutes } from './build/routes';
 import config from './config';
 import { corsOptions } from './lib/cors';
 import { ForbiddenError, NotFoundError, UnauthorizedError } from './lib/errors';
-
-import type {
-  Request as ExRequest,
-  Response as ExResponse,
-  NextFunction,
-} from 'express';
-import type { StrategyOptionsWithoutRequest } from 'passport-jwt';
 
 declare global {
   // Express request.user typing requires namespace augmentation.

@@ -1,18 +1,18 @@
+import type { Request } from 'express';
+import type { Namespace, Server, Socket } from 'socket.io';
+
 import { deleteImageFile, saveBase64Image } from '../../../lib/image';
 import prisma from '../../../lib/prisma';
 import { AnswerService } from '../../../services/answer';
 import { SessionService } from '../../../services/session';
 import { SocketDataService } from '../../../services/socketData';
 import { broadcastAnswers, broadcastParticipants } from '../../broadcast';
-
 import type {
   AdminClientToServerEvents,
   AdminServerToClientEvents,
   ClientToServerEvents,
   ServerToClientEvents,
 } from '../../events';
-import type { Request } from 'express';
-import type { Namespace, Server, Socket } from 'socket.io';
 
 export function registerHandlers(
   _io: Server<ClientToServerEvents, ServerToClientEvents>,

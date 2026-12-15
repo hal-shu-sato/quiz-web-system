@@ -1,6 +1,5 @@
-import prisma from '../lib/prisma';
-
 import type { Question, QuestionType } from '../../generated/prisma';
+import prisma from '../lib/prisma';
 
 export type QuestionCreationParams = {
   sessionId: string;

@@ -10,14 +10,14 @@ import ParticipantScoreList from '@/components/ParticipantScoreList';
 import $api from '@/lib/api';
 import socket from '@/sockets/socket';
 
-import { AnswerView, JudgeView, QuestionView, WaitView } from './_components';
-
 import type {
   AnswerWithJudge,
   Participant,
   Question,
 } from '../../../../server/src/sockets/events';
 import type { SessionStates } from '../admin/[id]/_components/StateChangeButtons';
+
+import { AnswerView, JudgeView, QuestionView, WaitView } from './_components';
 
 // participantId is stored by the join or login page before navigating here, so it never changes while mounted.
 const subscribeNever = () => () => {};
