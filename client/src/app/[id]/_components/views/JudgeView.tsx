@@ -1,7 +1,6 @@
 import { Typography } from '@mui/material';
 
 import AnswersRevealGrid from '@/components/AnswersRevealGrid';
-
 import type { AnswerWithJudge } from '../../../../../../server/src/sockets/events';
 
 export default function JudgeView({

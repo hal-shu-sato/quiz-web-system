@@ -2,7 +2,6 @@ import type { Request } from 'express';
 import * as jwt from 'jsonwebtoken';
 
 import config from '../config';
-
 import { UnauthorizedError } from './errors';
 
 type JwtPayload = {

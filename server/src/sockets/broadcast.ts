@@ -3,7 +3,6 @@ import type { Namespace, Server } from 'socket.io';
 import { SessionService } from '../services/session';
 import { SocketDataService } from '../services/socketData';
 import { mapPrismaScreenToSocket } from '../util/enum';
-
 import type {
   AdminClientToServerEvents,
   AdminServerToClientEvents,

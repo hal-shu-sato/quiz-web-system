@@ -1,11 +1,9 @@
 'use client';
 
+import { Alert, Button } from '@mui/material';
 import { useRef, useState } from 'react';
 
-import { Alert, Button } from '@mui/material';
-
 import socket from '@/sockets/socket';
-
 import DrawingTool, { type DrawingToolHandle } from '../drawing/DrawingTool';
 
 export default function AnswerView({

@@ -1,6 +1,5 @@
-import React from 'react';
-
 import { Box, MenuItem, Select } from '@mui/material';
+import React from 'react';
 
 import DrawingCanvas, { type DrawingCanvasHandle } from './DrawingCanvas';
 

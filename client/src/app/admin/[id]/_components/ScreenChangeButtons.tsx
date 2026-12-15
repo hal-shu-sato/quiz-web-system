@@ -1,5 +1,3 @@
-import type { PropsWithChildren } from 'react';
-
 import {
   Button,
   Card,
@@ -8,6 +6,7 @@ import {
   Grid,
   type GridSize,
 } from '@mui/material';
+import type { PropsWithChildren } from 'react';
 
 import type ResponsiveStyleValue from '@/types/ResponsiveStyleValue';
 

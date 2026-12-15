@@ -4,14 +4,12 @@ import { useEffect, useState } from 'react';
 
 import { toAbsoluteFileUrl } from '@/lib/fileUrl';
 import adminSocket from '@/sockets/adminSocket';
-
 import type { ScreenStates } from '../_components/ScreenChangeButtons';
 import type { SessionStates } from '../_components/StateChangeButtons';
 import type {
   AnswerWithJudge,
   Participant,
 } from '../../../../../../server/src/sockets/events';
-
 import { ResultScreen, ScoreScreen } from './_components';
 
 export default function AdminScreen({ id }: { id: string }) {

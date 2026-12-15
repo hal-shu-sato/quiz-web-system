@@ -1,13 +1,15 @@
 import cors from 'cors';
-import express from 'express';
-import type {
-  Request as ExRequest,
-  Response as ExResponse,
-  NextFunction,
+import express, {
+  type Request as ExRequest,
+  type Response as ExResponse,
+  type NextFunction,
 } from 'express';
 import passport from 'passport';
-import { ExtractJwt, Strategy as JwtStrategy } from 'passport-jwt';
-import type { StrategyOptionsWithoutRequest } from 'passport-jwt';
+import {
+  ExtractJwt,
+  Strategy as JwtStrategy,
+  type StrategyOptionsWithoutRequest,
+} from 'passport-jwt';
 import swaggerUi from 'swagger-ui-express';
 import { ValidateError } from 'tsoa';
 
