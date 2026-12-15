@@ -1,7 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-
 import {
   Button,
   Container,
@@ -11,6 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 import $api from '@/lib/api';
 import { persistAuthSession, reconnectSockets } from '@/lib/authSession';

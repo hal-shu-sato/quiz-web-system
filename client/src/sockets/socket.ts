@@ -6,7 +6,6 @@ import type {
   ClientToServerEvents,
   ServerToClientEvents,
 } from '../../../server/src/sockets/events';
-
 import URL from './socketURL';
 
 function readToken() {

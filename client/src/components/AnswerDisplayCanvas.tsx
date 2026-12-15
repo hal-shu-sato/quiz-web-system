@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
 import { Box } from '@mui/material';
+import { useEffect, useRef } from 'react';
 
 import {
   applyAnswerDisplayFilter,

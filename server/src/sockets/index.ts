@@ -6,7 +6,6 @@ import { Server, type Namespace } from 'socket.io';
 
 import { corsOptions } from '../lib/cors';
 import { SocketDataService } from '../services/socketData';
-
 import { broadcastAdminSnapshot } from './broadcast';
 import type {
   AdminClientToServerEvents,

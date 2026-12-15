@@ -1,22 +1,19 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
-
 import { Alert, Container, Grid, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import LoadingView from '@/components/LoadingView';
 import ParticipantScoreList from '@/components/ParticipantScoreList';
 import $api from '@/lib/api';
 import socket from '@/sockets/socket';
-
 import type {
   AnswerWithJudge,
   Participant,
   Question,
 } from '../../../../server/src/sockets/events';
 import type { SessionStates } from '../admin/[id]/_components/StateChangeButtons';
-
 import { AnswerView, JudgeView, QuestionView, WaitView } from './_components';
 
 // participantId is stored by the join or login page before navigating here, so it never changes while mounted.

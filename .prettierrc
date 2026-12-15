@@ -5,17 +5,13 @@
     "prettier-plugin-packagejson"
   ],
   "importOrder": [
-    "^(react|react-dom)(/.*)?$",
-    "",
     "<BUILTIN_MODULES>",
     "",
     "<THIRD_PARTY_MODULES>",
     "",
-    "^@/(.*)$",
-    "",
-    "^\\.\\./(.*)$",
-    "",
-    "^\\./(.*)$"
+    "^@/",
+    "^[.]"
   ],
+  "importOrderTypeScriptVersion": "5.0.0",
   "importOrderParserPlugins": ["typescript", "jsx", "decorators-legacy"]
 }
